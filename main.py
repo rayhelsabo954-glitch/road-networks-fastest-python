@@ -45,6 +45,8 @@ def solve(data):
             if d != dist[u]:
                 continue
             count += 1; total += d
+            if count == n:  # every node settled; stale heap entries remain
+                break
             for p in range(start[u], start[u + 1]):
                 v = fv[p]; nd = d + fw[p]
                 if nd < dist[v]:
